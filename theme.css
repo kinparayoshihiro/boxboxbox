@@ -8,6 +8,7 @@
   --color-border: #afb8c1;
   --color-primary: #0b63ce;
   --color-on-primary: #ffffff;
+  --color-toggle-off: #7d8590; /* 周りとの差 3:1 以上(スイッチの形が見えるように) */
 }
 
 [data-theme="dark"] {
@@ -19,6 +20,7 @@
   --color-border: #3a414b;
   --color-primary: #5aa2ff;
   --color-on-primary: #0f1115;
+  --color-toggle-off: #6e7681;
 }
 
 body {
@@ -35,7 +37,7 @@ body {
 }
 .theme-toggle__track {
   position: relative; width: 44px; height: 24px; border-radius: 999px;
-  background: var(--color-border); transition: background-color .2s;
+  background: var(--color-toggle-off); transition: background-color .2s;
 }
 .theme-toggle__thumb {
   position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
