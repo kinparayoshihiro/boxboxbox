@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダークモード見本</title>
+  <!-- ちらつき防止: CSSより先に、描画前にテーマを決める -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (_) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.7; }
+    header { display: flex; justify-content: space-between; align-items: center;
+      padding: .75rem 1.5rem; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+    main { max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; }
+    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; padding: 1.25rem; margin: 1rem 0; }
+    .muted { color: var(--color-text-muted); }
+    a { color: var(--color-primary); }
+    .btn { background: var(--color-primary); color: var(--color-on-primary); border: 0; border-radius: 8px; padding: .6rem 1.1rem; font: inherit; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>My App</strong>
+    <button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="ダークモードに切り替え">
+      <span class="theme-toggle__track"><span class="theme-toggle__thumb">☀️</span></span>
+    </button>
+  </header>
+  <main>
+    <h1>ダークモードの見本</h1>
+    <p class="muted">右上のスイッチで切り替えられます。選んだモードは次に開いたときも引き継がれます。</p>
+    <div class="card">
+      <h2>カード</h2>
+      <p>本文テキストです。<a href="#">リンク</a>も読みやすい色にしています。</p>
+      <button class="btn">ボタン</button>
+    </div>
+  </main>
+  <script src="theme.js"></script>
+</body>
+</html>

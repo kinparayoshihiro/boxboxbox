@@ -1,0 +1,51 @@
+/* ===== テーマ用のCSS変数(色はここだけで管理する) ===== */
+:root {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #f6f7f9;
+  --color-text: #1f2328;
+  --color-text-muted: #59636e;
+  --color-border: #afb8c1;
+  --color-primary: #0b63ce;
+  --color-on-primary: #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0f1115;
+  --color-surface: #181b21;
+  --color-text: #e6e8eb;
+  --color-text-muted: #9aa3ad;
+  --color-border: #3a414b;
+  --color-primary: #5aa2ff;
+  --color-on-primary: #0f1115;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color .2s, color .2s;
+}
+
+/* ===== トグルスイッチ ===== */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: none; border: 0; padding: .25rem; cursor: pointer;
+  color: var(--color-text); font: inherit;
+}
+.theme-toggle__track {
+  position: relative; width: 44px; height: 24px; border-radius: 999px;
+  background: var(--color-border); transition: background-color .2s;
+}
+.theme-toggle__thumb {
+  position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+  border-radius: 50%; background: #fff; transition: transform .2s;
+  display: grid; place-items: center; font-size: 12px; line-height: 1;
+}
+.theme-toggle[aria-checked="true"] .theme-toggle__track { background: var(--color-primary); }
+.theme-toggle[aria-checked="true"] .theme-toggle__thumb { transform: translateX(20px); }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  body, .theme-toggle__track, .theme-toggle__thumb { transition: none; }
+}
